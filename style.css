@@ -1,0 +1,110 @@
+:root {
+    --gold: #d4af37;
+    --dark: #121212;
+    --section-spacing: 100px; /* قللنا المسافة شوية للموبايل */
+}
+
+/* حل مشاكل الأبعاد للموبايل */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* يمنع الرعشة والتحرك يمين وشمال */
+    position: relative;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffffff;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* 🎬 Preloader للموبايل */
+.intro { position: fixed; inset: 0; background: var(--dark); z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.animate-text { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--gold); text-align: center; }
+
+/* 💒 Hero Section - تعديل الارتفاع */
+.hero { 
+    height: 100vh; 
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-attachment: scroll; /* غيرنا دي لـ scroll عشان الـ fixed بيعمل مشاكل في موبايلات أندرويد */
+    display: flex; align-items: center; justify-content: center; text-align: center; 
+}
+
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 12vw, 6rem); /* تصغير الحجم للموبايل */
+    margin: 20px 10px;
+    background: linear-gradient(to right, #ffffff 20%, var(--gold) 40%, var(--gold) 60%, #ffffff 80%);
+    background-size: 200% auto;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+/* 🖋️ Quotes */
+.quote-container { padding: 40px 20px; text-align: center; }
+.wedding-quote { font-size: 1.2rem; color: #444; line-height: 1.8; }
+
+/* 🃏 Luxury Card - تعديل العرض */
+.section { padding: 80px 15px; } /* تقليل التبطين الجانبي */
+.luxury-card { 
+    background: #fff; padding: 60px 20px; border-radius: 30px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05); width: 100%; max-width: 500px; 
+    margin: 0 auto; position: relative; 
+}
+.corner-border { position: absolute; width: 30px; height: 30px; border: 2px solid var(--gold); }
+.top-left { top: 15px; left: 15px; border-right: 0; border-bottom: 0; }
+.bottom-right { bottom: 15px; right: 15px; border-left: 0; border-top: 0; }
+
+.section-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 40px; }
+
+/* ⏳ Countdown للموبايل */
+.countdown-display { display: flex; justify-content: center; gap: 8px; direction: ltr; }
+.time-block { background: #fafafa; padding: 15px 5px; border-radius: 15px; min-width: 70px; border: 1px solid #eee; }
+.time-block .number { font-size: 1.5rem; font-weight: 600; display: block; }
+.time-block .label { font-size: 0.6rem; color: var(--gold); }
+
+/* 🕒 Timeline - تعديل العرض */
+.timeline { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.timeline-item { background: #fff; padding: 25px; border-radius: 20px; width: 90%; border: 1px solid #f0f0f0; }
+.timeline-item .event { font-size: 1.2rem; }
+
+/* 📸 Gallery - صورة واحدة في الصف للموبايل */
+.gallery-grid { display: grid; grid-template-columns: 1fr; gap: 15px; width: 100%; }
+.photo-item { height: 250px; border-radius: 20px; overflow: hidden; border: 4px solid #fff; }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 📍 Map */
+.map-container { border-radius: 20px; overflow: hidden; margin: 20px 0; height: 250px; }
+.btn-royal { background: var(--gold); color: #fff; padding: 18px 30px; border-radius: 50px; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+
+/* 🖋️ Footer الغامق اللي طلبته */
+.final-footer { 
+    padding: 100px 20px; 
+    background-color: var(--dark); 
+    text-align: center; 
+    border-top: 2px solid var(--gold);
+}
+.footer-names { 
+    font-family: 'Great Vibes', cursive; font-size: 3.5rem; 
+    background: linear-gradient(to right, #ffffff 20%, var(--gold) 40%, var(--gold) 60%, #ffffff 80%);
+    background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    margin-bottom: 15px;
+}
+.heart { color: var(--gold); font-size: 2rem; animation: pulse 1.5s infinite; }
+
+/* 🎵 Music Control */
+.music-control { position: fixed; bottom: 20px; left: 20px; background: var(--gold); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1000; color: #fff; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
